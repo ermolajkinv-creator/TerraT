@@ -1,0 +1,4 @@
+<resources><string-array name="targets">
+    <item>com.zhiliaoapp.musically</item>
+    <item>com.ss.android.ugc.trill</item>
+</string-array></resources>
