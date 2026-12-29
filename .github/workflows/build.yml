@@ -34,17 +34,20 @@ jobs:
           log-accepted-android-sdk-licenses: false
 
       - name: Test and assemble
-        run: ./gradlew --no-daemon --stacktrace :app:testDebugUnitTest :app:assembleDebug
+        run: ./gradlew --no-daemon --stacktrace :app:testDebugUnitTest :app:assembleDebug :installer:assembleDebug
 
       - name: Verify the new module and prepare downloads
         run: |
           cp app/build/outputs/apk/debug/app-debug.apk TerraT-lspatch.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose TerraT-lspatch.apk
           unzip -p TerraT-lspatch.apk assets/xposed_init | grep -Fx 'dev.terra.t.Entry'
+          cp installer/build/outputs/apk/debug/installer-debug.apk TerraT.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose TerraT.apk
+          unzip -p TerraT.apk assets/TerraT-lspatch.apk | cmp - TerraT-lspatch.apk
           mkdir dist
-          cp TerraT-lspatch.apk sample_plugins/hello_terrat.tph dist/
+          cp TerraT.apk TerraT-lspatch.apk sample_plugins/hello_terrat.tph dist/
           cd dist
-          sha256sum TerraT-lspatch.apk hello_terrat.tph > SHA256SUMS
+          sha256sum TerraT.apk TerraT-lspatch.apk hello_terrat.tph > SHA256SUMS
 
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
@@ -74,7 +77,7 @@ jobs:
           tag="terrat-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "TerraT · ${GITHUB_SHA:0:8} · build ${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT}" \
-            --notes "Модуль для LSPatch и пример плагина. У этой debug-сборки свой ключ. Обновление поверх другой сборки может быть недоступно.
+            --notes "TerraT.apk — сборщик для телефона. Выбери свой единый APK TikTok, чтобы встроить модуль. TerraT-lspatch.apk — отдельный модуль. У этой debug-сборки свой ключ. Обновление поверх другой сборки может быть недоступно.
 
-          LSPatch module and sample plugin. Each CI build uses a fresh debug key. In-place updates may fail." \
-            TerraT-lspatch.apk hello_terrat.tph SHA256SUMS
+          TerraT.apk builds locally from your own TikTok APK. TerraT-lspatch.apk is the standalone module. Each CI build uses a fresh debug key. In-place updates may fail." \
+            TerraT.apk TerraT-lspatch.apk hello_terrat.tph SHA256SUMS

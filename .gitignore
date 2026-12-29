@@ -17,3 +17,7 @@ __pycache__/
 *.apk
 !TerraT-lspatch.apk
 !sample_plugins/hello_terrat.tph
+
+!TerraT.apk
+*.bks
+*.pass

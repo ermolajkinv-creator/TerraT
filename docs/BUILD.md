@@ -14,7 +14,7 @@
 ```bash
 sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
 python3 sample_plugins/make.py
-./gradlew --no-daemon :app:testDebugUnitTest :app:assembleDebug
+./gradlew --no-daemon :app:testDebugUnitTest :app:assembleDebug :installer:assembleDebug
 cp app/build/outputs/apk/debug/app-debug.apk TerraT-lspatch.apk
 "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs TerraT-lspatch.apk
 ```
@@ -31,7 +31,7 @@ Gradle Wrapper сам скачает Gradle 8.10.2. Первая сборка т
 
 [Workflow](../.github/workflows/build.yml) запускается при каждом push. Он проверяет контрольную сумму Gradle Wrapper и воспроизводимость [демоплагина](../sample_plugins/hello_terrat.tph), выполняет тесты, собирает новый APK и проверяет его подпись и `assets/xposed_init`. Отдельное задание публикует релиз с тегом `terrat-<run_id>-<run_attempt>` для исходного коммита. У него есть право `contents: write`. Используется временный токен GitHub Actions, дополнительные секреты не нужны.
 
-Загрузи из одного релиза `TerraT-lspatch.apk`, `hello_terrat.tph` и `SHA256SUMS`. Для проверки целостности запусти в их каталоге `sha256sum --check SHA256SUMS`. Релиз содержит свежую сборку именно этого коммита. Workflow оставляет отслеживаемый APK в репозитории без изменений.
+Загрузи из одного релиза `TerraT.apk`, `TerraT-lspatch.apk`, `hello_terrat.tph` и `SHA256SUMS`. Для проверки целостности запусти в их каталоге `sha256sum --check SHA256SUMS`. Релиз содержит свежую сборку именно этого коммита. Workflow оставляет отслеживаемый APK в репозитории без изменений.
 
 <a id="en"></a>
 ## English
@@ -54,4 +54,7 @@ Export settings as JSON before uninstalling a preview with a different signature
 
 The [workflow](../.github/workflows/build.yml) runs on every push. It verifies the wrapper checksum, rebuilds and compares the sample plugin, runs tests, builds the APK and checks its signature and `assets/xposed_init`. A separate job with `contents: write` publishes tag `terrat-<run_id>-<run_attempt>` at the source commit. It uses the temporary GitHub Actions token and needs no custom secrets.
 
-Download `TerraT-lspatch.apk`, `hello_terrat.tph` and `SHA256SUMS` from the same release. Run `sha256sum --check SHA256SUMS` in that directory. Releases contain a fresh APK for the specified commit. The workflow leaves the tracked APK in the repository unchanged.
+Download `TerraT.apk`, `TerraT-lspatch.apk`, `hello_terrat.tph` and `SHA256SUMS` from the same release. Run `sha256sum --check SHA256SUMS` in that directory. Releases contain a fresh APK for the specified commit. The workflow leaves the tracked APK in the repository unchanged.
+
+
+[Сборщик на устройстве / On-device builder](../installer/NOTICE.md)

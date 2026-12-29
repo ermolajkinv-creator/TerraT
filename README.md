@@ -1,6 +1,6 @@
 # TerraT
 
-[Русский](#ru) · [English](#en) · [APK](TerraT-lspatch.apk) · [Hello TerraT](sample_plugins/hello_terrat.tph) · [Build](docs/BUILD.md)
+[Русский](#ru) · [English](#en) · [TerraT.apk](TerraT.apk) · [Модуль](TerraT-lspatch.apk) · [Hello TerraT](sample_plugins/hello_terrat.tph) · [Build](docs/BUILD.md)
 
 <p>
   <img src="docs/images/amoled.png" width="275" alt="TerraT Settings · AMOLED">
@@ -10,9 +10,20 @@
 <a id="ru"></a>
 ## Русский
 
-TerraT — экспериментальный модуль Xposed API 82 для локальной настройки TikTok через LSPatch без root. Kotlin, Android 8.0+ (API 26), основной процесс `com.zhiliaoapp.musically` или `com.ss.android.ugc.trill`. Поддержка конкретной версии TikTok зависит от доступных в ней классов. В репозитории есть модуль и отдельное меню предпросмотра. Сам TikTok сюда не входит.
+TerraT — экспериментальный модуль Xposed API 82 для локальной настройки TikTok через LSPatch без root. Kotlin, Android 8.0+ (API 26), основной процесс `com.zhiliaoapp.musically` или `com.ss.android.ugc.trill`. Поддержка конкретной версии TikTok зависит от доступных в ней классов. В репозитории есть сборщик для телефона, модуль и меню предпросмотра. Сам TikTok сюда не входит.
 
-### Установка
+### На телефоне · Android 9+
+
+1. Скачай **[TerraT.apk](TerraT.apk)**, установи и открой его. Внутри уже есть движок LSPatch 0.6 и модуль TerraT. Интернет и root сборщику не нужны.
+2. Выбери свой оригинальный, разрешённый для модификации **единый APK TikTok**. Приложение проверяет имя пакета и наличие подписи. Происхождение файла проверь самостоятельно. Не используй split APK, APKS, XAPK, другие моды или уже пропатченную копию.
+3. Выбери место сохранения `TikTok-TerraT.apk`, дождись окончания сборки и открой результат в системном установщике Android. **Сначала сохрани черновики**. Подпись изменится, поэтому установка поверх оригинала может быть недоступна. Сборщик ничего не удаляет сам.
+4. Внутри TikTok открой **Профиль → ☰ → Настройки и конфиденциальность → TerraT**. Попробуй удержать «Главную» или «Профиль» для быстрых параметров. Если строка не появилась, используй плавающую кнопку TerraT. Входы через разметку рассчитаны на распознаваемые русские и английские экраны. Стандартное действие долгого нажатия может также сработать.
+
+Для обновлений сохраняй приложение-сборщик **вместе с его данными**. Оно создаёт индивидуальный ключ подписи в закрытом каталоге устройства и повторно использует его. Очистка данных, удаление приложения или переход на другой телефон лишат доступа к этому ключу. Для CI используются временные отладочные ключи. Если новая версия сборщика не ставится поверх старой, не удаляй старую без учёта этого ограничения.
+
+Исходный APK целиком встраивается в выходной файл. Оставь место под несколько копий и учитывай лимит входного файла 800 МиБ. Сборщик проверяет встроенный модуль, имя пакета, версию и наличие подписи. Совместимость LSPatch с конкретным устройством и запуск TikTok зависят от версии Android и приложения. Вход в аккаунт и функции сервиса могут быть недоступны на изменённых сборках.
+
+### Ручное подключение отдельного модуля
 
 1. Сохрани важные черновики и данные. LSPatch меняет подпись приложения. Если Android не принимает обновление, не удаляй прежнюю установку, пока не сделана резервная копия.
 2. Возьми [TerraT-lspatch.apk](TerraT-lspatch.apk), [LSPatch](https://github.com/LSPosed/LSPatch/releases) и законно полученный совместимый APK TikTok. Убедись, что версия патчера поддерживает твою систему и формат APK. Сборки из нескольких APK могут не поддерживаться.
@@ -45,9 +56,18 @@ TerraT — экспериментальный модуль Xposed API 82 для 
 <a id="en"></a>
 ## English
 
-TerraT is an experimental Kotlin Xposed API 82 module for non-root use with LSPatch. It targets the main process of `com.zhiliaoapp.musically` and `com.ss.android.ugc.trill` on Android 8.0 and up. This project ships the module and a standalone preview. You supply a compatible TikTok APK separately.
+TerraT is an experimental Kotlin Xposed API 82 module for non-root use with LSPatch. It targets the main process of `com.zhiliaoapp.musically` and `com.ss.android.ugc.trill` on Android 8.0 and up. The project includes a local Android builder, the module and a standalone preview. You supply a compatible TikTok APK separately.
 
-### Installation
+### Build directly on Android 9+
+
+1. Install **[TerraT.apk](TerraT.apk)**. This offline builder already includes the module and the portable LSPatch engine. It needs no root or network permissions.
+2. Choose a trusted, complete original TikTok APK you are allowed to modify. The builder checks package identity and presence of a signature, not the publisher. Use a single APK up to 800 MiB. Split bundles, XAPK and previously patched files are unsupported.
+3. Choose a location for `TikTok-TerraT.apk`. The builder stores the original inside the output, so leave space for several copies. After saving your drafts, open the output in Android's installer. A local signature may prevent installation over the original. The builder never uninstalls anything.
+4. In TikTok, try **Profile → ☰ → Settings and privacy → TerraT** or hold the Home or Profile tab for quick settings. The row and gestures depend on recognizable English or Russian views. Use the floating badge as a fallback.
+
+Keep the builder and its private data to retain your unique local signing key. Clearing data or reinstalling loses that key. Debug CI builds can have different signer certificates, so plan for update compatibility. Runtime compatibility with TikTok, including login, is unverified.
+
+### Manual LSPatch installation
 
 1. Back up drafts and important data first. Patching changes the app signature and can prevent in-place updates. Uninstalling the original app can erase local data.
 2. Obtain [LSPatch](https://github.com/LSPosed/LSPatch/releases), [TerraT-lspatch.apk](TerraT-lspatch.apk) and a compatible TikTok APK that you may modify. Check OS and split APK support in your patcher.
@@ -69,3 +89,8 @@ TerraT is an experimental Kotlin Xposed API 82 module for non-root use with LSPa
 Import [hello_terrat.tph](sample_plugins/hello_terrat.tph) in the plugin tab, enable it, then restart the host. The preview simulates the greeting rule immediately. A `.tph` is ZIP with `manifest.json` and `hooks.json`, plus optional `patch.dex`. Supported rules use a method allowlist, typed results and before, after, replacement or blocking behavior. Only approve trusted DEX files. They run with the app's privileges. See [plugin authoring](docs/PLUGINS.md#en) and [build and CI](docs/BUILD.md#en).
 
 Run `./gradlew testDebugUnitTest assembleDebug`. The checked-in module is debug-signed. The preview, document picker and greeting sample were exercised on an Android 10 emulator. Compatibility with a patched TikTok installation is unverified. Host adapters use named methods and may need updates after obfuscation.
+
+
+### Components and credits
+
+The Android builder uses [LSPosed/LSPatch v0.6](https://github.com/LSPosed/LSPatch/tree/v0.6), distributed under [GPL-3.0](installer/LICENSE). See [source, build steps and notices](installer/NOTICE.md). The settings entry follows the interaction described by [TikTok You](https://tiktokyou.ru/kb/settings/) and [MargyT](https://git.narez.xyz/narezany/MargyT). TerraT is independent and unaffiliated with those projects or TikTok.

@@ -74,7 +74,7 @@ object Panel {
     }
 }
 
-private data class Palette(val dark: Boolean, val oled: Boolean, val surface: Int,
+internal data class Palette(val dark: Boolean, val oled: Boolean, val surface: Int,
                            val card: Int, val ink: Int, val hint: Int, val primary: Int,
                            val accent: Int, val tone: Int, val border: Int, val error: Int) {
     companion object {

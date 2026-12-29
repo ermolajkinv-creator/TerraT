@@ -104,10 +104,12 @@ class Entry : IXposedHookLoadPackage {
         override fun onActivityResumed(a: Activity) {
             safely(a, "attach badge") { Badge.attach(a) }
             safely(a, "attach feed") { Feed.attach(a) }
+            safely(a, "attach menu") { HostMenu.attach(a) }
         }
         override fun onActivityPaused(a: Activity) {
             safely(a, "detach badge") { Badge.detach(a) }
             safely(a, "detach feed") { Feed.detach(a) }
+            safely(a, "detach menu") { HostMenu.detach(a) }
         }
         override fun onActivityDestroyed(a: Activity) {
             onActivityPaused(a)

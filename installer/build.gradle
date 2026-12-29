@@ -1,0 +1,42 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+def generated = layout.buildDirectory.dir('engine')
+def module = layout.buildDirectory.dir('embedded')
+def prepareEngine = tasks.register('prepareEngine', Exec) {
+    inputs.file('tools/prepare.py')
+    outputs.file(generated.map { it.file('engine.jar') })
+    outputs.dir(generated.map { it.dir('assets') })
+    commandLine 'python3', 'tools/prepare.py', generated.get().asFile
+}
+def bundleModule = tasks.register('bundleModule', Sync) {
+    dependsOn ':app:assembleDebug'
+    from project(':app').layout.buildDirectory.file('outputs/apk/debug/app-debug.apk')
+    into module
+    rename { 'TerraT-lspatch.apk' }
+}
+android {
+    namespace 'dev.terra.installer'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+    defaultConfig {
+        applicationId 'dev.terra.installer'
+        minSdk 28
+        targetSdk 35
+        versionCode 1
+        testInstrumentationRunner 'dev.terra.installer.AssemblySmoke'
+        versionName '1.1.0'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget='17' }
+    sourceSets.main.assets.srcDirs += [generated.get().dir('assets').asFile, module.get().asFile]
+}
+tasks.named('preBuild').configure { dependsOn prepareEngine, bundleModule }
+dependencies {
+    implementation files(generated.map { it.file('engine.jar') }).builtBy(prepareEngine)
+}

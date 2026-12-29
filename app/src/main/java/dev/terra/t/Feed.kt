@@ -111,7 +111,10 @@ object Feed {
             }
             if (dispatch != null) after(app, dispatch) { screen, args, result ->
                 val event = args.firstOrNull() as? MotionEvent
-                if (screen is Activity && event != null) sessions[screen]?.onTouch(event)
+                if (screen is Activity && event != null) {
+                    HostMenu.touch(screen, event)
+                    sessions[screen]?.onTouch(event)
+                }
                 result
             }
             Logbook.info(app, "Feed: $filters list methods, $players playback methods")
